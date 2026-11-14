@@ -1,0 +1,24 @@
+{
+  "name": "atendimento-medico-backend",
+  "version": "1.0.0",
+  "description": "API REST do Sistema de Atendimento Médico (Node.js + Express + MySQL) - 1ª entrega",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": ["rest", "express", "mysql", "atendimento-medico"],
+  "author": "Antônio Leite Rolim Filho e Maria Eduarda Silva Andrade Rolim",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
