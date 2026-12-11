@@ -1,0 +1,133 @@
+/* Página de login: fundo em degradê e cartão de vidro (RF06). */
+.login-fundo {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #0b3d91 0%, #1565c0 40%, #00897b 100%);
+}
+
+.login-cartao {
+  width: 100%;
+  max-width: 380px;
+  padding: 72px 32px 32px;
+  position: relative;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+}
+
+.login-avatar {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #1565c0;
+  font-size: 96px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.login-cartao h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.login-campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #5f6b7a;
+}
+
+.login-campo:focus-within {
+  outline: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.login-campo input {
+  flex: 1;
+  padding: 13px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #1d2733;
+}
+
+.login-opcoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0 20px;
+  font-size: 0.9rem;
+}
+
+.login-opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.login-opcoes a {
+  color: #fff;
+}
+
+.login-erro,
+.login-info {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.login-erro {
+  background: rgba(198, 40, 40, 0.9);
+}
+
+.login-info {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.login-botao {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b3d91;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.login-botao:hover:not(:disabled) {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.login-botao:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login-botao:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

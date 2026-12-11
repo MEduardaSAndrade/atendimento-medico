@@ -1,0 +1,272 @@
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 28px;
+  background: linear-gradient(90deg, var(--azul-escuro), var(--azul) 60%, var(--verde));
+  color: #fff;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.usuario-logado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.usuario-logado > svg {
+  font-size: 2rem;
+}
+
+.usuario-logado div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.usuario-logado small {
+  opacity: 0.85;
+}
+
+.botao-sair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.botao-sair:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.conteudo h1 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+}
+
+/* ---------- peças comuns dos painéis ---------- */
+
+.cartao {
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cartao h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.abas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.abas button.ativa {
+  border-bottom-color: var(--azul);
+  color: var(--azul);
+  font-weight: 600;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-agendada { background: #e3f0ff; color: var(--azul-escuro); }
+.status-realizada { background: #e0f4ef; color: #00695c; }
+.status-cancelada { background: #fdecea; color: var(--erro); }
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.formulario input,
+.formulario select,
+textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: var(--texto);
+  background: #fff;
+}
+
+.formulario .acoes {
+  grid-column: 1 / -1;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--azul);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.botao-secundario {
+  background: #eef2f7;
+  color: var(--texto);
+}
+
+.botao-perigo {
+  background: #fdecea;
+  color: var(--erro);
+}
+
+.botoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aviso {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.aviso-erro { background: #fdecea; color: var(--erro); }
+.aviso-sucesso { background: #e0f4ef; color: #00695c; }
+
+.vazio {
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+.carregando {
+  color: var(--texto-suave);
+}
+
+.lista-consultas {
+  display: grid;
+  gap: 14px;
+}
+
+.consulta-item {
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.consulta-item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.consulta-item .quando {
+  font-weight: 600;
+}
+
+.consulta-item p {
+  margin: 4px 0;
+  color: var(--texto-suave);
+}
+
+.consulta-item textarea {
+  width: 100%;
+  min-height: 80px;
+  margin: 10px 0 8px;
+  resize: vertical;
+}
+
+.observacoes {
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto) !important;
+}
+
+.filtro {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+  .topo { flex-direction: column; align-items: flex-start; }
+  .tabela { font-size: 0.85rem; }
+}

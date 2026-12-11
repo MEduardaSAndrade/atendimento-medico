@@ -1,0 +1,30 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --azul: #1565c0;
+  --azul-escuro: #0b3d91;
+  --verde: #00897b;
+  --texto: #1d2733;
+  --texto-suave: #5f6b7a;
+  --borda: #dbe2ea;
+  --fundo: #f3f6fa;
+  --erro: #c62828;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
