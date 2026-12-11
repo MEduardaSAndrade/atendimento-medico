@@ -6,6 +6,7 @@ const cors = require('cors');
 const pool = require('./db');
 const authRoutes = require('./routes/auth');
 const consultaRoutes = require('./routes/consultas');
+const usuarioRoutes = require('./routes/usuarios');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,6 +21,7 @@ app.get('/api', (req, res) => {
 });
 app.use('/api/auth', authRoutes);
 app.use('/api/consultas', consultaRoutes);
+app.use('/api/usuarios', usuarioRoutes);
 
 // Rota inexistente → 404 em JSON (RNF01)
 app.use((req, res) => {
@@ -38,6 +40,10 @@ app.use((err, req, res, next) => {
 
 // RN03: testa a conexão com o MySQL e só então começa a ouvir.
 async function iniciar() {
+  if (!process.env.JWT_SECRET) {
+    console.error('Defina JWT_SECRET no arquivo .env antes de iniciar a API.');
+    process.exit(1);
+  }
   try {
     await pool.query('SELECT 1');
     console.log('MySQL conectado');

@@ -30,6 +30,14 @@ function normalizarDataHora(valor) {
   return valida ? `${ano}-${mes}-${dia} ${hora}:${min}:${seg}` : null;
 }
 
+/** Data e hora atuais no formato DATETIME, no fuso do servidor (para comparar com data_hora). */
+function agora() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} `
+    + `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
 function idValido(valor) {
   const n = Number(valor);
   return Number.isInteger(n) && n > 0 ? n : null;
@@ -73,6 +81,7 @@ async function validarNova(entrada = {}) {
   if (!entrada.data_hora) erros.push('data_hora é obrigatória.');
   else if (!data_hora) erros.push('data_hora inválida. Use o formato AAAA-MM-DD HH:MM.');
   if (!STATUS.includes(status)) erros.push('Status inválido. Use: agendada, realizada ou cancelada.');
+  if (data_hora && data_hora <= agora()) erros.push('A consulta deve ser marcada para uma data e hora futuras.');
 
   if (paciente_id) await conferirPerfil(paciente_id, 'paciente', 'Paciente', erros);
   if (medico_id) await conferirPerfil(medico_id, 'medico', 'Médico', erros);
@@ -97,6 +106,22 @@ async function criar(dados) {
 /** Lista todas as consultas com os nomes do paciente e do médico (RF03). */
 async function listar() {
   const [linhas] = await pool.execute(`${SELECT_COM_NOMES} ORDER BY c.data_hora, c.id`);
+  return linhas;
+}
+
+/** Agenda do médico: só as consultas em que ele é o médico (RF09, RN09). */
+async function listarPorMedico(medicoId) {
+  const [linhas] = await pool.execute(
+    `${SELECT_COM_NOMES} WHERE c.medico_id = ? ORDER BY c.data_hora, c.id`, [medicoId]
+  );
+  return linhas;
+}
+
+/** Consultas do paciente: só as dele (RF10, RN09). */
+async function listarPorPaciente(pacienteId) {
+  const [linhas] = await pool.execute(
+    `${SELECT_COM_NOMES} WHERE c.paciente_id = ? ORDER BY c.data_hora, c.id`, [pacienteId]
+  );
   return linhas;
 }
 
@@ -132,6 +157,8 @@ async function validarAlteracao(consultaAtual, entrada = {}) {
     const data_hora = normalizarDataHora(entrada.data_hora);
     if (!data_hora) {
       erros.push('data_hora inválida. Use o formato AAAA-MM-DD HH:MM.');
+    } else if (data_hora <= agora()) {
+      erros.push('A nova data e hora devem estar no futuro.');
     } else if (await horarioOcupado(consultaAtual.medico_id, data_hora, consultaAtual.id)) {
       erros.push('Este médico já tem uma consulta marcada nesse horário.');
     } else {
@@ -158,6 +185,24 @@ async function alterar(id, campos) {
   return buscarPorId(id);
 }
 
+/**
+ * RN09 — o médico registra o atendimento só nas próprias consultas agendadas,
+ * com observações. Devolve { status, mensagem } em caso de erro, ou null se puder registrar.
+ */
+function validarAtendimento(consulta, medicoId, observacoes) {
+  if (consulta.medico_id !== medicoId) {
+    return { status: 403, mensagem: 'Só o médico da consulta pode registrar o atendimento.' };
+  }
+  if (consulta.status !== 'agendada') {
+    return { status: 400, mensagem: `Esta consulta já está ${consulta.status}.` };
+  }
+  if (typeof observacoes !== 'string' || !observacoes.trim()) {
+    return { status: 400, mensagem: 'Escreva as observações do atendimento.' };
+  }
+  return null;
+}
+
 module.exports = {
-  STATUS, idValido, validarNova, criar, listar, buscarPorId, validarAlteracao, alterar,
+  STATUS, idValido, validarNova, criar, listar, listarPorMedico, listarPorPaciente,
+  buscarPorId, validarAlteracao, alterar, validarAtendimento,
 };

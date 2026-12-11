@@ -1,6 +1,9 @@
 // Model de usuários: funções de acesso à tabela `usuarios`.
 // Todo SQL usa parâmetros (?) — nunca concatenação de texto (RNF02).
+const bcrypt = require('bcryptjs');
 const pool = require('../db');
+
+const CUSTO_BCRYPT = 10; // RN04
 
 const PERFIS = ['medico', 'secretaria', 'paciente'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -68,20 +71,22 @@ function validar(entrada = {}) {
   return { erros, dados };
 }
 
-/** Insere o usuário (dados já validados) e devolve o registro criado, sem a senha. */
+/**
+ * Insere o usuário (dados já validados) e devolve o registro criado, sem a senha.
+ * RN04: a senha vira hash bcrypt (custo 10) antes do INSERT; o texto puro nunca é gravado.
+ */
 async function criar(dados) {
-  // 1ª entrega: a senha é gravada como recebida.
-  // 2ª entrega (RN04): gerar o hash com bcrypt.hash(senha, 10) antes do INSERT.
+  const hash = await bcrypt.hash(dados.senha, CUSTO_BCRYPT);
   const [resultado] = await pool.execute(
     `INSERT INTO usuarios (nome, email, senha, perfil, crm, especialidade, cpf, telefone)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [dados.nome, dados.email, dados.senha, dados.perfil,
+    [dados.nome, dados.email, hash, dados.perfil,
       dados.crm, dados.especialidade, dados.cpf, dados.telefone]
   );
   return buscarPorId(resultado.insertId);
 }
 
-/** Busca por e-mail. Inclui a senha porque será usada no login (2ª entrega). */
+/** Busca por e-mail. Inclui o hash da senha porque é usado no login — nunca devolver isso na resposta. */
 async function buscarPorEmail(email) {
   const [linhas] = await pool.execute(
     'SELECT * FROM usuarios WHERE email = ?',
@@ -99,4 +104,33 @@ async function buscarPorId(id) {
   return linhas[0] || null;
 }
 
-module.exports = { PERFIS, validar, criar, buscarPorEmail, buscarPorId };
+/**
+ * RN05 — confere e-mail e senha. Devolve o usuário SEM a senha, ou null se algo não bater.
+ * bcrypt.compare aceita hashes $2a$ (jBCrypt, projeto de POO) e $2b$ (bcryptjs).
+ */
+async function autenticar(email, senha) {
+  const usuario = await buscarPorEmail(email);
+  if (!usuario || typeof senha !== 'string') return null;
+  let confere = false;
+  try {
+    confere = await bcrypt.compare(senha, usuario.senha);
+  } catch {
+    confere = false; // senha gravada fora do formato bcrypt
+  }
+  if (!confere) return null;
+  const { senha: _hash, ...semSenha } = usuario;
+  return semSenha;
+}
+
+/** Lista usuários de um perfil (sem senha), em ordem alfabética. */
+async function listarPorPerfil(perfil) {
+  const [linhas] = await pool.execute(
+    `SELECT ${COLUNAS_PUBLICAS} FROM usuarios WHERE perfil = ? ORDER BY nome`,
+    [perfil]
+  );
+  return linhas;
+}
+
+module.exports = {
+  PERFIS, validar, criar, buscarPorEmail, buscarPorId, autenticar, listarPorPerfil,
+};

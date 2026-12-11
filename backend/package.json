@@ -1,7 +1,7 @@
 {
   "name": "atendimento-medico-backend",
   "version": "1.0.0",
-  "description": "API REST do Sistema de Atendimento Médico (Node.js + Express + MySQL) - 1ª entrega",
+  "description": "API REST do Sistema de Atendimento Médico (Node.js + Express + MySQL) - 2ª entrega (JWT e controle de acesso)",
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
